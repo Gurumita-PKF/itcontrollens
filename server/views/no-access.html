@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>No access yet | IT ControlLens</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script>try { if (localStorage.getItem('it-control-lens-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}</script>
+<style>
+:root { --bg: #eef3fb; --card: rgba(255,255,255,.85); --line: #d5dfed; --text: #0f1b2d; --muted: #526075; --accent: #0f5bb5; }
+[data-theme="dark"] { --bg: #0a1222; --card: rgba(20,31,54,.8); --line: #263653; --text: #e7edf6; --muted: #9aa8bc; --accent: #2f76cf; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: var(--bg); color: var(--text); font: 16px/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+main { width: 100%; max-width: 460px; padding: 32px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 18px 50px -24px rgba(15,40,90,.35); }
+img { height: auto; width: 230px; max-width: 100%; display: block; margin-bottom: 24px; background: #fff; border-radius: 8px; padding: 4px; }
+h1 { margin: 0 0 8px; font-size: 1.5rem; letter-spacing: -.01em; }
+p { margin: 0 0 16px; color: var(--muted); }
+b { color: var(--text); overflow-wrap: anywhere; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+a { display: inline-flex; align-items: center; height: 42px; padding: 0 18px; border-radius: 10px; font-weight: 600; font-size: .9375rem; text-decoration: none; border: 1px solid var(--line); color: var(--text); }
+a.main { background: var(--accent); border-color: var(--accent); color: #fff; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <img src="/pkf-logo.png" alt="PKF">
+  <h1>You don't have access yet</h1>
+  <p>You are signed in as <b>{{EMAIL}}</b>, but this email ID has no access to IT ControlLens.</p>
+  <p>Ask an IT ControlLens administrator to add it, then select Try again.</p>
+  <div class="row"><a class="main" href="/">Try again</a><a href="/auth/logout">Sign out</a></div>
+</main>
+</body>
+</html>

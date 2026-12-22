@@ -1,0 +1,21 @@
+/* Styles for the full-stack additions (saved assessments modal). Uses the app's theme variables. */
+.fs-modal { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: flex-start; justify-content: center; padding: 6vh 1rem; background: rgba(2, 6, 23, 0.6); backdrop-filter: blur(2px); overflow: auto; }
+.fs-modal.hidden { display: none; }
+.fs-modal-card { width: min(1100px, 100%); max-height: 88vh; overflow: auto; }
+.fs-modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.fs-close { padding: 0.2rem 0.7rem; font-size: 1.25rem; line-height: 1; }
+.fs-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.fs-table th, .fs-table td { text-align: left; padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--border-color); vertical-align: top; }
+.fs-table th { color: var(--text-muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; }
+.fs-table p { margin: 0.2rem 0 0; }
+.fs-actions { white-space: nowrap; text-align: right; }
+.fs-actions .btn + .btn { margin-left: 0.4rem; }
+.fs-muted { color: var(--text-muted); font-size: 0.85rem; }
+.fs-error { color: var(--status-fail-text); }
+.fs-ok { color: var(--status-pass-text); }
+.fs-chip { display: inline-block; padding: 0.1rem 0.45rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; margin: 0 0.15rem 0.2rem 0; }
+.fs-pass { background: var(--status-pass-bg); color: var(--status-pass-text); }
+.fs-fail { background: var(--status-fail-bg); color: var(--status-fail-text); }
+.fs-review { background: var(--status-warn-bg); color: var(--status-warn-text); }
+.fs-nt, .fs-na { background: var(--status-nt-bg); color: var(--status-nt-text); }
+textarea.form-input { resize: vertical; font-family: inherit; }

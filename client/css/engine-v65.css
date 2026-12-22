@@ -1,0 +1,28 @@
+/* From client v6.5: workpaper control groups, screenshot reading, collector choices. */
+
+.itcl-optional-toggle{padding:.85rem 1rem;margin:0 0 1rem;border:1px solid var(--border-color);background:var(--bg-surface);border-radius:10px;display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+.itcl-optional-toggle label{font-weight:700;font-size:14px;display:flex;gap:.5rem;align-items:center}
+.itcl-optional-toggle input{accent-color:#0055A5;width:17px;height:17px}
+.itcl-optional-toggle span,.itcl-disclaimer{font-size:13px;color:var(--text-muted)}
+.itcl-subcheck{border:1px solid var(--border-color);border-radius:8px;margin:10px 0;background:var(--bg-surface-hover);max-width:100%;overflow:hidden}
+.itcl-subcheck>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;cursor:pointer;flex-wrap:wrap}
+.itcl-subtitle{font-weight:650;flex:1;min-width:12rem;font-size:15px}.itcl-submeta{font-size:12px;color:var(--text-muted)}
+.itcl-subbody{padding:12px 16px;background:var(--bg-surface);font-size:14px;overflow-wrap:anywhere}
+.itcl-subbody p{margin:.4rem 0}.itcl-subbody textarea{width:100%;min-height:62px}.itcl-subbody input{width:100%}
+.itcl-group .finding-detail-body{min-width:0;overflow-x:hidden}.itcl-group .finding-detail-body pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:720px){.itcl-subcheck>summary{align-items:flex-start}.itcl-optional-toggle{flex-direction:column;align-items:flex-start}}
+
+/* v6.5 presentation layer: header, landing, footer. No engine or control logic is changed. */
+:root{--lx-hdr:92px;--lx-ink:#0E1B2E;--lx-sub:#4A5B70;--lx-card:rgba(255,255,255,.78);--lx-card-solid:#FFFFFF;--lx-line:rgba(15,40,80,.08);--lx-blue:#1557C0;--lx-blue2:#2F7BF0;--lx-teal:#0E9F86;--lx-violet:#0f5bb5;--lx-shadow:0 18px 50px -18px rgba(25,70,140,.28),0 2px 8px rgba(25,70,140,.06);--lx-bg:linear-gradient(160deg,#DCEBFA 0%,#EEF3FB 42%,#e6eefb 100%)}
+/* ---- reading evidence screenshots: progress and messages ---- */
+@keyframes ocrPop{from{transform:translateY(20px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+#itcl-ocr-busy{position:fixed;inset:0;z-index:1001;display:none;align-items:center;justify-content:center;background:rgba(8,18,40,.35);backdrop-filter:blur(3px)}
+#itcl-ocr-busy.show{display:flex}
+.ocr-busy-card{display:flex;align-items:center;gap:.9rem;padding:1.1rem 1.5rem;border-radius:16px;background:var(--lx-card-solid);color:var(--lx-ink);font-weight:700;box-shadow:0 20px 50px -20px rgba(0,0,0,.5)}
+.ocr-spin{width:22px;height:22px;border-radius:50%;border:3px solid rgba(15,91,181,.2);border-top-color:#0f5bb5;animation:ocrSpin .8s linear infinite}
+@keyframes ocrSpin{to{transform:rotate(360deg)}}
+.itcl-ocr-flash{position:fixed;right:24px;bottom:24px;z-index:1002;max-width:520px;padding:1rem 1.2rem;border-radius:14px;background:#0b1a33;color:#fff;font-weight:600;box-shadow:0 20px 40px -16px rgba(0,0,0,.6);animation:ocrPop .3s ease-out;transition:opacity .5s}
+.itcl-ocr-flash.out{opacity:0}
+.itcl-collector-choice{display:flex!important;flex-direction:column;align-items:flex-start!important;justify-content:center;gap:6px;min-height:102px;white-space:normal;text-align:left;padding:16px!important}
+.itcl-collector-choice strong{font-size:1rem}
+.itcl-collector-choice span{font-size:.9rem;color:var(--text-muted);font-weight:450;line-height:1.45}

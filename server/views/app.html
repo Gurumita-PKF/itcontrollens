@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <title>IT ControlLens | Premium Audit Workspace</title>
+    <script>try { if (localStorage.getItem('it-control-lens-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}</script>
+    
+    <!-- 100% OFFLINE CUSTOM CSS SYSTEM (Locked Visual Baseline) -->
+    <link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/overrides.css">
+
+<link rel="stylesheet" href="/css/comfort-theme.css">
+<link rel="stylesheet" href="/css/fullstack.css">
+<link rel="stylesheet" href="/css/refined.css">
+<link rel="stylesheet" href="/css/glass.css">
+<link rel="stylesheet" href="/css/enhance.css">
+<link rel="stylesheet" href="/css/knowledge.css">
+<link rel="stylesheet" href="/css/frameworks.css">
+<link rel="stylesheet" href="/css/landing.css">
+<link rel="stylesheet" href="/css/controls.css">
+<link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/engine-v65.css">
+    <link rel="stylesheet" href="/css/access.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="app-header">
+        <span class="hd-scan" aria-hidden="true"></span>
+        <div class="flex items-center hd-left">
+            <span class="hd-firm"><img src="/pkf-logo.png" width="1014" height="58" alt="PKF Sridhar &amp; Santhanam LLP"></span>
+            <span class="hd-sep" aria-hidden="true"></span>
+            <button type="button" class="hd-brand" onclick="navigateTo('landing')" aria-label="IT ControlLens home">
+                <span class="hd-mark" aria-hidden="true"><svg viewBox="0 0 34 34" fill="none"><path d="M13 3L23 7V14C23 20 19 25 13 28C7 25 3 20 3 14V7L13 3Z" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" fill="rgba(255,255,255,.18)"/><path d="M8 14L12 18L18 11" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="22" r="5" stroke="#fff" stroke-width="2.4"/><path d="M27 26L31 30" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg></span>
+                <span class="hd-names"><strong>IT ControlLens</strong><small>IT Knowledge Repository</small></span>
+            </button>
+        </div>
+
+
+        <div class="flex items-center gap-3"><button id="fs-open-saved" class="btn btn-outline" type="button" title="Saved assessments on the server">Saved Assessments</button>
+            <!--ITCL_USER--><button id="theme-toggle" class="btn btn-outline btn-icon" title="Toggle theme" aria-label="Toggle theme">
+            <svg id="icon-sun" style="width:20px;height:20px;" class="hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+            <svg id="icon-moon" style="width:20px;height:20px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+        </button><!--ITCL_SIGNOUT--></div>
+    </header>
+
+    <main id="app-root">
+
+        <!-- 1. LANDING PAGE -->
+        <section id="view-landing" class="view-section ld ld3">
+            <!-- Intro + live numbers -->
+            <div class="ld3-top">
+                <div>
+                    
+                    <h1 class="ld-title">IT Audit &amp; Advisory <span>Knowledge and Assessment Platform</span></h1>
+                    <p class="ld-lead">A centralized platform for accessing IT audit &amp; advisory resources, IT General Controls testing methodologies, standardized audit requirements/scripts, and automated control assessment tool.</p>
+                </div>
+                <div class="ld3-side">
+                <div class="ld-live ld3-live">
+                    <div class="ld-live-head"><i></i>Live in the repository</div>
+                    <div class="ld-live-grid">
+                        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.2v3.2M11 13.8v.1"/></svg></i><strong id="ld-obs">–</strong><span>IT Audit Observations</span></div>
+                        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5A1.5 1.5 0 0110.500 4h3A1.500 1.500 0 0115 5.500v2M3.500 12.500h17"/></svg></i><strong id="ld-case">–</strong><span>Case Studies</span></div>
+                        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.500 4L3.500 10.500l6.500 3 3 6.500z"/><path d="M10 13.500L20.500 4"/></svg></i><strong id="ld-prop">–</strong><span>Proposals</span></div>
+                        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.500h7l4.500 4.500v12.500H7z"/><path d="M14 3.500V8h4.500M10 17v-2.500M12.700 17v-4.500M15.400 17v-1.500"/></svg></i><strong id="ld-deliv">–</strong><span>Reports &amp; Deliverables</span></div>
+                    </div>
+                </div>
+                </div>
+            </div>
+
+            <nav class="af-nav ld-secnav" aria-label="Sections">
+                <button type="button" data-hd="home" onclick="navigateTo('landing')">Home</button>
+                <button type="button" data-hd="itkx" onclick="navigateTo('knowledge-repo')">Knowledge Repository</button>
+                <button type="button" data-hd="hub" onclick="navigateTo('collector-hub')">IT Controls Hub</button>
+                <button type="button" data-hd="engine" onclick="window.open('/assessment', '_blank', 'noopener')" title="Opens in a new tab">Assessment Engine</button>
+            </nav>
+
+            <!-- Left: 2 repositories · Right: 1 engine -->
+            <div class="ld3-split">
+                <div class="ld3-col">
+                    <p class="ld3-label">Repositories</p>
+                    <button type="button" class="ld-repo ld-repo-k ld3-repo" onclick="navigateTo('knowledge-repo')">
+                        <span class="ld-repo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.3C10.8 5.5 9.2 5 7.5 5S4.2 5.5 3 6.3v13C4.2 18.5 5.8 18 7.5 18s3.3.5 4.5 1.3m0-13c1.2-.8 2.8-1.3 4.5-1.3s3.3.5 4.5 1.3v13c-1.2-.8-2.8-1.3-4.5-1.3s-3.3.5-4.5 1.3m0-13v13"/></svg></span>
+                        <span class="ld3-body">
+                            <strong>Knowledge Repository · ITKX</strong>
+                            <span class="ld-repo-text">A centralized repository of IT audit &amp; advisory knowledge, including audit observations, case studies, proposals, reports, and other reference materials.</span>
+                            <span class="ld3-tiles"><span class="ld3-tile"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.2v3.2M11 13.8v.1"/></svg></i><span><b>IT observations</b><small>Audit findings from past engagements</small></span></span><span class="ld3-tile"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5A1.5 1.5 0 0110.500 4h3A1.500 1.500 0 0115 5.500v2M3.500 12.500h17"/></svg></i><span><b>Case studies</b><small>Problem, solution and value delivered</small></span></span><span class="ld3-tile"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.500 4L3.500 10.500l6.500 3 3 6.500z"/><path d="M10 13.500L20.500 4"/></svg></i><span><b>Proposals</b><small>Proposals and RFP responses with outcome</small></span></span><span class="ld3-tile"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.500h7l4.500 4.500v12.500H7z"/><path d="M14 3.500V8h4.500M10 17v-2.500M12.700 17v-4.500M15.400 17v-1.500"/></svg></i><span><b>Reports &amp; deliverables</b><small>Reports, matrices and client outputs</small></span></span></span>
+                            <span class="ld-repo-foot"><span class="ld-repo-go">Open ITKX<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+                        </span>
+                    </button>
+                    <button type="button" class="ld-repo ld-repo-t ld3-repo" onclick="navigateTo('collector-hub')">
+                        <span class="ld-repo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l8.5 4.5-8.5 4.5-8.5-4.5z"/><path d="M3.5 12.5l8.5 4.5 8.5-4.5M3.5 16.5l8.5 4.5 8.5-4.5"/></svg></span>
+                        <span class="ld3-body">
+                            <strong>IT Controls Hub</strong>
+                            <span class="ld-repo-text">A reference library of ITGC testing methodologies, control frameworks, standardised testing procedures, evidence requirements, and system-specific extraction scripts.</span>
+                            <span class="ld3-tiles"><span class="ld3-tile"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.500l1.500 1.500L8 5.500M4 12.500l1.500 1.500L8 11.500M4 18.500l1.500 1.500L8 17.500M11.500 7h8.500M11.500 13h8.500M11.500 19h8.500"/></svg></i><span><b>IT audit methodologies</b><small>Approach and test steps for each control</small></span></span><span class="ld3-tile"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.500c0 4.500-3 8-7 9.500-4-1.500-7-5-7-9.500V6z"/><path d="M9 12l2 2 4-4.500"/></svg></i><span><b>Standards &amp; templates</b><small>Reference standards and working templates</small></span></span><span class="ld3-tile"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.500" width="14" height="16" rx="2"/><path d="M9 4.500V3h6v1.500M8.500 10h7M8.500 14h4.500"/></svg></i><span><b>Evidence requirements</b><small>Request lists for each system</small></span></span><span class="ld3-tile"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15" rx="2"/><path d="M7 9.500l3 2.500-3 2.500M12.500 15H17"/></svg></i><span><b>ITGC evidence extraction scripts</b><small>Extraction scripts for each platform</small></span></span></span>
+                            <span class="ld-repo-foot"><span class="ld-repo-go">Access IT Controls Repository<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+                        </span>
+                    </button>
+                </div>
+
+                <div class="ld3-col">
+                    <p class="ld3-label">Engine</p>
+                    <button type="button" class="ld3-engine" onclick="window.open('/assessment', '_blank', 'noopener')" title="Opens in a new tab">
+                        <span class="ld3-bg" aria-hidden="true"><span class="ld3-blob b1"></span><span class="ld3-blob b2"></span><span class="ld3-blob b3"></span><span class="ld3-stars"></span></span>
+                        <span class="ld3-stage" aria-hidden="true"><span class="ld3-pedestal"><i></i><i></i><i></i></span><span class="ld3-bits"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="ld3-beam"></span>
+                            <span class="ld3-cube">
+                                <i class="f1">Linux</i><i class="f2">Windows</i><i class="f3">SQL DB</i><i class="f4">Oracle DB</i><i class="f5">SAP S/4HANA</i><i class="f6">HANA DB</i>
+                            </span>
+                            <span class="ld3-floor"></span>
+                        </span>
+                        <span class="ld-repo-tag">The engine</span>
+                        <strong>Automated Assessment Engine</strong>
+                        <span class="ld3-text">A rule-based assessment engine for evaluating IT general controls using standardised system extracts and predefined testing criteria.</span>
+                        <span class="ld3-sub">Supported Technologies</span>
+                        <span class="ld3-tech"><b>SAP S/4HANA</b><b>Windows</b><b>Linux</b><b>SQL DB</b><b>HANA DB</b><b>Oracle DB</b></span>
+                        <span class="ld3-sub">Assessment Capabilities</span>
+                        <span class="ld3-caps"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Upload standardised system extracts</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Execute predefined control tests</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Review assessment results and exceptions</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Generate assessment reports</span></span>
+                        <span class="ld3-cta">Start or continue an assessment<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Principles -->
+            <section class="ld-trust" aria-labelledby="ld-trust-title">
+                <div class="ld-trust-head"><h2 id="ld-trust-title">Built for audit work</h2></div>
+                <div class="ld-trust-grid">
+                    <article class="ld-pr"><span class="ld-pr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.5-3 8-7 9.5-4-1.5-7-5-7-9.5V6z"/><path d="M9 12l2 2 4-4.5"/></svg></span><strong>Offline Evidence Assessment</strong><p>ITGC testing is performed using uploaded system extracts without requiring direct connections to client systems.</p></article>
+                    <article class="ld-pr"><span class="ld-pr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/></svg></span><strong>Sensitive Information Handling</strong><p>Assessment procedures are designed to minimize the collection and processing of sensitive system information.</p></article>
+                    <article class="ld-pr"><span class="ld-pr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l4.5 4.5v12.5h-11.5z"/><path d="M14 3.5V8h4.5M9.5 13h5M9.5 16.5h5"/></svg></span><strong>Assessment Reporting</strong><p>Assessment results and identified exceptions can be exported for review and audit documentation.</p></article>
+                    <article class="ld-pr"><span class="ld-pr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5M15.5 5.2a3.5 3.5 0 010 6.6M17.5 14.8c2.1.6 3.6 2.4 4 5.2"/></svg></span><strong>Centralized Knowledge Management</strong><p>Audit observations, methodologies, and testing procedures can be maintained as reusable reference materials.</p></article>
+                    <article class="ld-pr"><span class="ld-pr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg></span><strong>Evidence Documentation</strong><p>Screenshots and supporting extracts can be maintained as part of the assessment evidence.</p></article>
+                </div>
+            </section>
+
+            <footer class="ld-foot" aria-label="Footer">
+                <div class="ld-foot-brand">
+                    <span class="ld-foot-mark" aria-hidden="true"><svg viewBox="0 0 34 34" fill="none"><path d="M13 3L23 7V14C23 20 19 25 13 28C7 25 3 20 3 14V7L13 3Z" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><circle cx="23" cy="22" r="5" stroke="#fff" stroke-width="2.6"/><path d="M27 26L31 30" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span>
+                    <strong>IT ControlLens</strong>
+                </div>
+                <p class="ld-foot-note"><span class="ld-foot-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>For internal use</span><span>© 2026 PKF Sridhar &amp; Santhanam LLP</span></p>
+                <button type="button" class="ld-foot-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span class="sr-only">Back to top</span></button>
+            </footer>
+        </section>
+
+        <!-- 2. KNOWLEDGE REPOSITORY -->
+        <section id="view-knowledge-repo" class="view-section hidden">
+            <button class="btn btn-outline mb-8" onclick="navigateTo('landing')">&larr; Back to Home</button>
+            <div id="kx-root" class="kx-root"></div>
+        </section>
+
+        <!-- 3. TARGET ENVIRONMENT SELECTOR -->
+        <section id="view-target-select" class="view-section hidden">
+            <button class="btn btn-outline mb-8" onclick="navigateTo('landing')">&larr; Back to Home</button>
+            <h2>Start / Continue Assessment</h2>
+            <p class="mb-8">Start a new assessment by choosing a target environment, or continue a saved one below.</p>
+            <div class="grid grid-cols-4 gap-6">
+                <div class="premium-card interactive" onclick="openWorkspace()">
+                    <div class="flex items-center gap-3 mb-2"><svg style="width:24px;height:24px;color:var(--brand-blue);" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><h3 style="margin:0;">Unix / Linux</h3></div>
+                    <p>Start an ITGC analysis workspace for Unix/Linux servers.</p>
+                </div>
+                <div class="premium-card interactive" onclick="openWindowsWorkspace()">
+                    <div class="flex items-center gap-3 mb-2"><svg aria-label="Windows" role="img" style="width:24px;height:24px;color:var(--brand-blue);flex-shrink:0" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 4.3L11 3.1v8.3H2.5zM12.6 2.9L21.5 1.5v9.9h-8.9zM2.5 13H11v8.1l-8.5-1.2zM12.6 13h8.9v9.5l-8.9-1.3z"/></svg><h3 style="margin:0;">Windows Server</h3></div>
+                    <p>Analyze Windows Server and Active Directory evidence.</p>
+                </div>
+                <div id="db-target-card" class="premium-card interactive" role="button" tabindex="0" aria-controls="db-sub-selector" aria-label="Select database environment" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
+                    <div class="flex items-center gap-3 mb-2"><svg style="width:24px;height:24px;color:var(--brand-blue);flex-shrink:0;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg><h3 style="margin:0;">Databases</h3></div>
+                    <p>Select MS SQL Server, Oracle DB or SAP HANA DB before uploading TXT or supported HTML evidence.</p>
+                </div>
+                <div id="sap-target-card" class="premium-card interactive" role="button" tabindex="0" aria-controls="sap-sub-selector" aria-label="Select SAP landscape">
+                    <div class="flex items-center gap-3 mb-2"><svg style="width:24px;height:24px;color:var(--brand-blue);flex-shrink:0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg><h3 style="margin:0;">SAP Landscape</h3></div>
+                    <p>Select SAP ABAP (ECC / S/4HANA) or SAP AS Java. SAP HANA DB remains under Databases.</p>
+                </div>
+            </div>
+            <div id="db-sub-selector" class="premium-card db-sub-selector hidden mt-4" role="group" aria-label="Database engine selection">
+                <div class="flex justify-between items-center" style="flex-wrap:wrap;gap:1rem"><div><h3>Select Database Engine</h3><p>Each engine has its own ITGC matrix, evidence parser and saved assessment context.</p></div><span class="badge">Step 2 of 2</span></div>
+                <div class="db-engine-row mt-4">
+                    <button type="button" class="db-engine-option" data-db-engine="mssql"><span class="db-engine-bullet">SQL</span><span><strong>MS SQL Server</strong><small>Instance, logins, permissions and audits</small></span></button>
+                    <button type="button" class="db-engine-option" data-db-engine="oracle"><span class="db-engine-bullet">ORA</span><span><strong>Oracle DB</strong><small>Instance / PDB, profiles and auditing</small></span></button>
+                    <button type="button" class="db-engine-option" data-db-engine="hana"><span class="db-engine-bullet">HDB</span><span><strong>SAP HANA DB</strong><small>Tenant, users, privileges and policies</small></span></button>
+                </div>
+            </div>
+            <div id="sap-sub-selector" class="premium-card db-sub-selector hidden mt-4" role="group" aria-label="SAP system selection">
+                <div class="flex justify-between items-center" style="flex-wrap:wrap;gap:1rem"><div><h3>Select SAP System</h3><p>SAP ABAP and AS Java have independent TXT/CSV evidence, policy and control matrices. SAP HANA DB is available under Databases.</p></div><span class="badge">Step 2 of 2</span></div>
+                <div class="db-engine-row mt-4" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+                    <button type="button" class="db-engine-option" data-sap-engine="abap"><span class="db-engine-bullet">ABAP</span><span><strong>SAP ABAP (ECC &amp; S/4HANA)</strong><small>Profiles, default users and client security</small></span></button>
+                    <button type="button" class="db-engine-option" data-sap-engine="java"><span class="db-engine-bullet">JAVA</span><span><strong>SAP AS Java</strong><small>UME authentication and administrators</small></span></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. EVIDENCE COLLECTOR / TARGET SELECTION -->
+        <!-- INTEGRATED REQUIREMENTS ASSISTANT: IT Controls Hub landing choice -->
+        <section id="view-collector-hub" class="view-section hidden">
+            <button class="btn btn-outline mb-8" onclick="navigateTo('landing')">&larr; Back to Home</button>
+            <div class="hub-hero">
+                <span class="hub-hero-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l8.5 4.5-8.5 4.5-8.5-4.5z"/><path d="M3.5 12.5l8.5 4.5 8.5-4.5M3.5 16.5l8.5 4.5 8.5-4.5"/></svg></span>
+                <div class="hub-hero-text">
+                    
+                    <h2>IT Controls Hub</h2>
+                    <p>A centralized repository of ITGC evidence requirements, system extraction scripts, testing methodologies, control frameworks and standardized templates.</p>
+                </div>
+                <div class="hub-stats" id="hub-stats">
+                    <div><strong id="hub-n-sys">–</strong><span>Systems Covered</span></div>
+                    <div><strong id="hub-n-scr">–</strong><span>Extraction Scripts</span></div>
+                    <div><strong id="hub-n-tcr">–</strong><span>Testing Procedures</span></div>
+                </div>
+            </div>
+            <div class="grid grid-cols-3 gap-6 hub-cards">
+                <div class="premium-card interactive" role="button" tabindex="0" onclick="navigateTo('requirements-assistant')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
+                    <div class="card-icon-wrapper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8l-5-5h-4"/><path d="M8 3h8v5h5M7 13h10M7 17h7"/></svg></div>
+                    <h3>Evidence Requirements</h3>
+                    <p>Select applicable systems and ITGC evidence requirements to generate a consolidated evidence request list in an Excel format.</p>
+                    <div class="card-link">Open Requirements Assistant &rsaquo;</div>
+                </div>
+                <div class="premium-card interactive" role="button" tabindex="0" onclick="navigateTo('collector-select')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
+                    <div class="card-icon-wrapper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></svg></div>
+                    <div class="flex items-center justify-between gap-2" style="flex-wrap:wrap;"><h3>ITGC Evidence Extraction Scripts</h3></div>
+                    <p>Access standardized scripts for extracting ITGC evidence from supported applications, operating systems and databases.</p>
+                    <div class="card-link">Access Extraction Scripts &rsaquo;</div>
+                </div>
+                <div class="premium-card interactive" role="button" tabindex="0" onclick="navigateTo('tcr')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
+                    <div class="card-icon-wrapper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l8.5 4.5-8.5 4.5-8.5-4.5z"/><path d="M3.5 12.5l8.5 4.5 8.5-4.5M3.5 16.5l8.5 4.5 8.5-4.5"/></svg></div>
+                    <h3>IT Audit Methodologies, Standards &amp; Templates</h3>
+                    <p>How each IT control is tested: approach, test steps and templates, organised in your own groups.</p>
+                    <div class="card-link">Open Methodology &amp; Templates &rsaquo;</div>
+                </div>
+            </div>
+        
+        </section>
+        <section id="view-tcr" class="view-section hidden">
+            <button class="btn btn-outline mb-8" onclick="navigateTo('collector-hub')">&larr; Back to IT Controls Hub</button>
+            <section class="kx-tcr-section" id="kx-tcr-section" aria-labelledby="kx-tcr-title">
+                <div class="kx-tcr-head"><span class="kx-kicker">ITKX</span><h2 id="kx-tcr-title">IT Audit Methodologies, Standards &amp; Templates</h2><p>How each IT control is tested: approach, test steps and templates, organised in your own groups.</p></div>
+                <div id="kx-tcr" class="kx-root"></div>
+            </section>
+        </section>
+
+        <!-- Embedded requirements assistant lives in an isolated shadow root so its presentation cannot affect audit engines. -->
+        <section id="view-requirements-assistant" class="view-section hidden">
+            <button class="btn btn-outline mb-4" onclick="navigateTo('collector-hub')">&larr; Back to IT Controls Hub</button>
+            <div id="requirements-assistant-mount"></div>
+        </section>
+
+        <section id="view-controls-req" class="view-section hidden">
+            <button class="btn btn-outline mb-8" onclick="navigateTo('requirements-assistant')">&larr; Back to Evidence Requirements</button>
+            <div id="ctp-req"></div>
+        </section>
+        <section id="view-controls-scr" class="view-section hidden">
+            <button class="btn btn-outline mb-8" onclick="navigateTo('collector-select')">&larr; Back to ITGC Evidence Extraction Scripts</button>
+            <div id="ctp-scr"></div>
+        </section>
+
+        <section id="view-collector-select" class="view-section hidden">
+            <button class="btn btn-outline mb-8" onclick="navigateTo('collector-hub')">&larr; Back to IT Controls Hub</button>
+            <h2>ITGC Evidence Extraction Scripts</h2>
+            <p class="mb-8">Select a technology to download read-only collection scripts. Windows can be collected locally or through PowerShell remoting.</p>
+            
+            <div class="grid grid-cols-4 gap-6 mb-8">
+                <div class="premium-card interactive" onclick="showOsOptions('unix')">
+                    <h3>Unix / Linux</h3>
+                    <p>RHEL, Ubuntu, SUSE, AIX, Solaris...</p>
+                </div>
+                <div class="premium-card interactive" onclick="showOsOptions('windows')">
+                    <h3>Windows Server</h3>
+                    <p>Windows Server 2008 - 2025</p>
+                </div>
+                <div class="premium-card interactive" onclick="showOsOptions('db')">
+                    <h3>Databases / SQL</h3>
+                    <p>MS SQL, Oracle, MySQL, Postgres...</p>
+                </div>
+                <div class="premium-card interactive" onclick="showOsOptions('sap')">
+                    <h3>SAP</h3>
+                    <p>SAP ECC, S4/HANA</p>
+                </div>
+            </div>
+
+            <!-- Dynamic Sub-Options -->
+            <div id="os-options-container" class="premium-card hidden">
+                <h3 id="os-options-title" class="mb-6">Select Version / Flavour</h3>
+                <div id="os-options-grid" class="grid grid-cols-4 gap-4">
+                    <!-- JS populated -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. EVIDENCE COLLECTOR OUTPUT -->
+        <section id="view-collector-output" class="view-section hidden">
+            <button class="btn btn-outline mb-8" onclick="navigateTo('collector-select')">&larr; Back to System Selection</button>
+            <h2 id="collector-output-title">Unix / Linux Evidence Requirements</h2><p class="mb-4 collector-preview-note">UI preview only. The commands below are illustrative Linux examples, not requirements for the selected platform. Command copying and script generation are inactive.</p>
+            
+            <div id="collector-original-preview" class="grid grid-cols-2 gap-8 mt-4">
+                <!-- Method 1 -->
+                <div class="premium-card">
+                    <h3 class="card-title">Method 1: Individual Commands</h3>
+                    
+                    <div style="margin-bottom: 1.5rem;">
+                        <span style="font-size: 0.8rem; text-transform: uppercase; color: var(--brand-blue); font-weight: 700;">Password Policy</span>
+                        <p style="color: var(--text-main); font-weight: 600; margin-top: 0.25rem;">Review password expiration parameters.</p>
+                        <p style="font-size: 0.85rem; margin-bottom: 0.5rem;">Expected output: Contents of login.defs displaying PASS_MAX_DAYS.</p>
+                        <div class="code-block">
+                            <span>cat /etc/login.defs | grep PASS</span>
+                            <button title="Command copying is temporarily inactive" disabled aria-label="Copy command (inactive)"><svg style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg></button>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <span style="font-size: 0.8rem; text-transform: uppercase; color: var(--brand-blue); font-weight: 700;">Privileged Access</span>
+                        <p style="color: var(--text-main); font-weight: 600; margin-top: 0.25rem;">Identify accounts with administrative privileges.</p>
+                        <p style="font-size: 0.85rem; margin-bottom: 0.5rem;">Expected output: Active sudoers configuration without comments.</p>
+                        <div class="code-block">
+                            <span>cat /etc/sudoers | grep -v "^#"</span>
+                            <button title="Command copying is temporarily inactive" disabled aria-label="Copy command (inactive)"><svg style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Method 2 -->
+                <div class="premium-card flex flex-col">
+                    <h3 class="card-title">Method 2: Consolidated Evidence Collection Script</h3>
+                    <p style="margin-bottom: 1.5rem;">Collect the required ITGC configuration evidence in a consolidated format for upload into IT ControlLens.</p>
+                    
+                    <div style="flex:1; border: 1px dashed var(--border-color); border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; background-color: var(--bg-base);">
+                        <svg style="width:48px;height:48px;color:var(--text-muted);margin-bottom:1rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                        <h4 style="margin-bottom: 0.5rem;">Consolidated Script</h4>
+                        <div class="badge-coming-soon mb-4">UI Placeholder</div>
+                        <p style="text-align: center; font-size: 0.85rem; margin-bottom: 1.5rem;">Evidence collector implementation coming in a future version.</p>
+                        <div class="flex gap-4">
+                            <button class="btn btn-outline opacity-50" disabled>View Script</button>
+                            <button class="btn btn-primary opacity-50" disabled>Download Script</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ASSESSMENT WORKSPACE -->
+        <section id="view-analyzer-workspace" class="workspace-container hidden">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <button type="button" class="btn btn-outline ws-back" onclick="navigateTo('target-select')">&larr; Back<span>&nbsp;to System Selection</span></button>
+                <nav style="flex: 1;">
+                    <div class="nav-item active" onclick="switchTab('tab-upload', this)"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg> Upload Evidence</div>
+                    <div class="nav-item" onclick="switchTab('tab-policy', this)"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg> Configure Policy</div>
+                    <div class="nav-item" onclick="switchTab('tab-findings', this)"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg> Audit Findings</div>
+                    <div class="nav-item" onclick="switchTab('tab-dashboard', this)"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg> Dashboard</div>
+                    <div class="nav-item" onclick="switchTab('tab-export', this)"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg> Export Reports</div>
+                    <div class="nav-item" onclick="switchTab('tab-matrix', this)"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg> Control Matrix</div>
+                </nav>
+                <div style="border-top: 1px solid var(--border-color); padding-top: 1rem;"><button class="btn btn-outline" style="width: 100%; justify-content: center;" onclick="navigateTo('landing')">Exit Workspace</button></div>
+            </aside>
+
+            <!-- Main Workspace Area -->
+            <main class="workspace-main">
+                <!-- Assessment Header -->
+                <header class="workspace-header">
+                    <div class="flex gap-4">
+                        <div class="meta-pill"><span class="meta-label" id="ws-scope-label">Server</span><span class="meta-val" id="ws-server">Not entered</span></div>
+                    </div>
+                    <div class="flex gap-4" style="font-size: 0.85rem;">
+                        <div class="hidden" aria-hidden="true"><span id="ws-os">Pending Evidence</span><span id="ws-infra">Pending Evidence</span></div>
+                    </div>
+                </header>
+
+                <div class="workspace-content">
+                    
+                    <!-- TAB: Upload Evidence -->
+                    <div id="tab-upload" class="tab-pane">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 style="margin:0;">Upload Evidence</h2>
+                            
+                        </div>
+                        
+                        <div id="upload-toast" class="toast-banner hidden">
+                            <span id="upload-toast-msg"></span>
+                            <button onclick="this.parentElement.classList.add('hidden')">&times;</button>
+                        </div>
+                        
+                        <div class="premium-card server-details mb-4"><h3 id="assessment-target-heading">Server Details</h3>
+                         <div id="windows-scope-row" class="form-group hidden"><label class="form-label" for="windows-scope">Assessment Scope</label><select id="windows-scope" class="form-input" style="max-width:420px"><option value="server">Windows Server — server-level controls</option><option value="domain">Active Directory — domain-level controls</option></select><p class="mt-4">AD assessments evaluate the domain-wide account and policy evidence separately from a Windows server assessment.</p></div>
+                         <label class="form-label" id="assessment-name-label" for="server-name">Server Name *</label><input id="server-name" class="form-input" type="text" placeholder="e.g. APP-SRV-01" required maxlength="255" autocomplete="off"><p id="assessment-name-hint" class="mt-4">Enter the server name before running analysis. Evidence can be uploaded while you complete this field.</p></div>
+                        <h3 class="mb-4">Evidence Upload</h3>
+                        <div id="upload-zone" class="upload-zone">
+                            <svg style="width:64px;height:64px;color:var(--text-muted);margin:0 auto 1rem auto;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                            <h3 style="margin-bottom: 0.5rem;">Drag and drop evidence files here</h3>
+                            <p id="upload-formats" style="margin-bottom: 1.5rem; font-weight:600;">Supported formats: TXT, HTML and CSV</p>
+                            <input type="file" id="file-input" multiple accept=".txt,.html,.csv" class="hidden">
+                            <button class="btn btn-outline" onclick="document.getElementById('file-input').click()">Browse Files</button>
+                        </div>
+
+                        <details class="premium-card mt-4" id="html-evidence-format-guide"><summary style="cursor:pointer;font-weight:600">HTML evidence format &amp; validation guidance</summary><div class="guide-body"><p>Preferred: one offline HTML report with uniquely identified evidence sections. For tables use <code>&lt;section data-evidence-id="ORA_USERS" data-status="success" data-exit="0"&gt;&lt;table&gt;...&lt;/table&gt;&lt;/section&gt;</code>; for command output use <code>&lt;pre&gt;...&lt;/pre&gt;</code>. Set evidence IDs to recognized source types for the selected system. Optional collection metadata: <code>data-collected-at</code>.</p><p id="html-supported-identifiers" style="overflow-wrap:anywhere"></p><p>Failed, empty, oversized, duplicate or malformed sections are withheld and reported under HTML import notes; they do not create PASS evidence. For unsupported structured table exports, provide raw command output in a labeled <code>&lt;pre&gt;</code> or continue using TXT/CSV. HTML content is never displayed or executed.</p></div></details><p id="assessment-status" class="mt-4"></p><div id="evidence-warnings" class="mt-4"></div><div id="universal-html-warnings" class="premium-card mt-4 hidden" style="border-left:3px solid var(--status-warn-text);font-size:.85rem" role="status" aria-live="polite"></div><h3 class="mt-4">Evidence Blocks Detected</h3>
+                        <div class="matrix-container" style="margin-top: 1rem;">
+                            <table>
+                                <thead><tr><th>Source File</th><th>Evidence Type Detected</th><th>Status</th><th style="text-align: right;">Action</th></tr></thead>
+                                <tbody id="file-list-body">
+                                    <tr><td colspan="4" style="text-align:center; color: var(--text-muted);">No evidence uploaded yet.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- Local file save/load removed in favour of server-side Saved Assessments; the hidden input stays because the engine binds to it on startup. --><input id="assessment-load" type="file" accept=".json" class="hidden" aria-hidden="true" tabindex="-1">
+                        <div class="mt-4"><button class="btn btn-primary" onclick="runAnalysisEngine()">Run Analysis</button></div>
+                    </div>
+
+                    <!-- TAB: Configure Policy -->
+                    <div id="tab-policy" class="tab-pane hidden">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 style="margin: 0;">Configure Policy</h2>
+                            <button class="btn btn-primary" onclick="savePolicy()">Save Policy</button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-8">
+                            <div class="premium-card">
+                                <h3 class="card-title">Password Requirements</h3>
+                                <div class="form-group flex justify-between items-center">
+                                    <label class="form-label" style="margin:0;">Minimum Password Length</label>
+                                    <input type="number" id="pol_min_len" class="form-input" style="width: 80px; text-align: center;" value="12">
+                                </div>
+                                <div class="form-group flex justify-between items-center">
+                                    <label class="form-label" style="margin:0;">Maximum Password Age (Days)</label>
+                                    <input type="number" id="pol_max_age" class="form-input" style="width: 80px; text-align: center;" value="90">
+                                </div>
+                            </div>
+                            <div class="premium-card">
+                                <h3 class="card-title">Access Controls</h3>
+                                <div class="form-group flex justify-between items-center">
+                                    <label class="form-label" style="margin:0;">Allow Root Login (SSH)</label>
+                                    <select id="pol_root_ssh" class="form-input" style="width: 100px;"><option value="no">no</option><option value="yes">yes</option></select>
+                                </div>
+                                <div class="form-group flex justify-between items-center">
+                                    <label class="form-label" style="margin:0;">Allow Empty Passwords</label>
+                                    <select id="pol_empty_pw" class="form-input" style="width: 100px;"><option value="no">no</option><option value="yes">yes</option></select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB: Audit Findings -->
+                    <div id="tab-findings" class="tab-pane hidden"><h2>Control Testing Results &amp; Audit Findings</h2>
+                        <div class="premium-card findings-filters mb-4">
+                            <div><label class="form-label" for="filter-result">Result</label><select id="filter-result" class="form-input"><option value="">All results</option><option value="PASS">Pass</option><option value="FAIL">Fail</option><option value="REVIEW">Review</option><option value="NT">Not Tested</option><option value="N/A">N/A</option></select></div>
+                            <div><label class="form-label" for="filter-domain">Domain</label><select id="filter-domain" class="form-input"><option value="">All domains</option></select></div>
+                            <div><label class="form-label" for="filter-risk">Risk</label><input id="filter-risk" type="search" class="form-input" placeholder="Search risk descriptions"></div>
+                            <div><label class="form-label" for="filter-search">Search</label><input id="filter-search" type="search" class="form-input" placeholder="Control, evidence or result text"></div>
+                        </div><p id="findings-count" class="mb-4" aria-live="polite"></p>
+                        <div id="findings-container"><div id="finding-status-summary" class="finding-summary-grid" aria-label="Filter findings by outcome"></div><div id="results-body" class="findings-card-list"></div></div>
+                    </div>
+
+                    <!-- TAB: Dashboard -->
+                    <div id="tab-dashboard" class="tab-pane hidden">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 style="margin:0;">Assessment Dashboard</h2>
+                            <span id="dashboard-state" class="badge" style="margin:0;">Not yet analyzed</span>
+                        </div>
+
+                        <div class="grid grid-cols-4 gap-6 mb-6 kpi-grid">
+                            <div class="premium-card kpi-card">
+                                <p class="kpi-label">Applicable Controls</p>
+                                <span id="dash-total" class="kpi-value">0</span>
+                            </div>
+                            <div class="premium-card kpi-card kpi-pass">
+                                <p class="kpi-label">Passed</p>
+                                <span id="dash-pass" class="kpi-value">0</span>
+                            </div>
+                            <div class="premium-card kpi-card kpi-fail">
+                                <p class="kpi-label">Failed</p>
+                                <span id="dash-fail" class="kpi-value">0</span>
+                            </div>
+                            <div class="premium-card kpi-card kpi-review">
+                                <p class="kpi-label">Review Required</p>
+                                <span id="dash-rev" class="kpi-value">0</span>
+                            </div>
+                        </div>
+
+                        <div class="premium-card">
+                            <h3 class="card-title">Assessment Progress</h3>
+                            <div class="dashboard-progress" role="img" aria-label="No analysis results" id="dashboard-progress">
+                                <div data-progress="PASS"></div><div data-progress="FAIL"></div><div data-progress="REVIEW"></div><div data-progress="NT"></div><div data-progress="N/A"></div>
+                            </div>
+                            <div class="dashboard-legend"><span><i data-dot="PASS"></i>Pass</span><span><i data-dot="FAIL"></i>Fail</span><span><i data-dot="REVIEW"></i>Review</span><span><i data-dot="NT"></i>Not Tested: <strong id="dash-nt">0</strong></span><span><i data-dot="N/A"></i>N/A: <strong id="dash-na">0</strong></span></div>
+                            <p id="dashboard-progress-text" class="mt-4"></p><details class="mt-4"><summary style="cursor:pointer">Controls by domain</summary><div id="dashboard-domains" class="matrix-container mt-4"></div></details>
+
+                        </div>
+                    </div>
+
+                    <!-- TAB: Export -->
+                    <div id="tab-export" class="tab-pane hidden">
+                        <div class="page-head"><h2>Export Reports</h2><p>Reports use the current control results and auditor comments. Run analysis again after changing evidence or policy.</p></div>
+                        <div class="export-grid">
+                            <div class="premium-card export-card"><span class="export-tag">HTML</span><h3>Interactive Report</h3><p>Self-contained HTML report with every control result, observation and auditor comment.</p><button class="btn btn-primary" onclick="exportReport()">Download HTML</button></div>
+                            <div class="premium-card export-card"><span class="export-tag">PDF</span><h3>PDF Report</h3><p>Print-ready report for working papers and sign-off.</p><button class="btn btn-outline" onclick="exportOriginal('generatePDF')">Download PDF</button></div>
+                            <div class="premium-card export-card"><span class="export-tag">XLSX</span><h3>Excel Workbook</h3><p>Control matrix as a filterable spreadsheet for review and tracking.</p><button class="btn btn-outline" onclick="exportOriginal('generateExcel')">Download Excel</button></div>
+                            <div class="premium-card export-card"><span class="export-tag">SERVER</span><h3>Save to Server</h3><p>Store the redacted evidence, policy, comments and results so the team can reopen them later.</p><button id="fs-save-assessment" class="btn btn-outline" type="button">Save Assessment</button></div>
+                        </div>
+                    </div>
+
+                    <!-- TAB: Control Matrix -->
+                    <div id="tab-matrix" class="tab-pane hidden"><h2>Control Matrix &amp; Testing Guide</h2><p class="mb-4">What IT ControlLens tests: the complete control catalogue, required evidence and testing logic. Server-specific results are in Audit Findings.</p>
+                    <details class="premium-card mb-4"><summary><strong>What results mean</strong></summary><div class="guide-body"><p><b>PASS:</b> The individual automated check meets its stated criterion. Population extraction and log presence checks do not establish full control effectiveness.</p><p><b>FAIL:</b> Evidence establishes an exception to the check or configured policy.</p><p><b>REVIEW:</b> Interpretation, conflicting evidence or auditor judgement prevents a definitive conclusion.</p><p><b>NOT TESTED:</b> Required evidence is unavailable or insufficient.</p><p><b>N/A:</b> The auditor has recorded why the control does not apply.</p></div></details>
+                    <h3 class="mb-4" id="guide-unix-title">30 control checks across 6 ITGC framework areas</h3><div id="guide-controls"></div><h3 class="mb-4" id="guide-aix-title">4 AIX per-user check templates</h3><p id="guide-aix-desc" class="mb-4">These expand into individual account checks when AIX effective-user evidence is supplied.</p><div id="guide-templates"></div></div>
+
+                </div>
+            </main>
+        </section>
+    </main>
+
+
+<script src="/js/vendor/jspdf.umd.min.js"></script>
+<script src="/js/vendor/xlsx.full.min.js"></script>
+<script src="/js/app/01-core-unix-windows.js"></script>
+<script src="/js/app/02-database-adapter.js"></script>
+<script src="/js/app/03-sap-adapter.js"></script>
+<script src="/js/app/04-requirements-data.js"></script>
+<script src="/js/app/05-excel-table.js"></script>
+<script src="/js/app/06-requirements-assistant.js"></script>
+<script src="/js/app/07-html-evidence-reader.js"></script>
+
+<script src="/js/app/08-collector-downloads.js"></script>
+<script src="/js/app/09-ocr-reader.js"></script>
+<script src="/js/app/10-workpaper-summary.js"></script>
+
+<script src="/js/fullstack/access.js"></script>
+<script src="/js/fullstack/api.js"></script>
+<script src="/js/fullstack/persistence.js"></script>
+<script src="/js/fullstack/enhance.js"></script>
+<script src="/js/fullstack/knowledge.js"></script>
+<script src="/js/fullstack/fieldsets.js"></script>
+<script src="/js/fullstack/observations.js"></script>
+<script src="/js/fullstack/obs-import.js"></script>
+<script src="/js/fullstack/frameworks.js"></script>
+<script src="/js/fullstack/landing.js"></script>
+<script src="/js/fullstack/controls.js"></script>
+<script src="/js/fullstack/users.js"></script>
+<script src="/js/fullstack/header.js"></script>
+</body></html>

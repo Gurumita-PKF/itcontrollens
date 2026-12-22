@@ -1,0 +1,11 @@
+node_modules/
+data/
+*.tmp
+.vercel
+.env*
+
+.vercel
+.env*
+ProposalHub_PKF-main/ 
+legacy/ 
+IT_ControlLens_v6.5.html 

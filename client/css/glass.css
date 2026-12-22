@@ -1,0 +1,228 @@
+/* =====================================================================
+   IT ControlLens - glass layer (loaded after refined.css)
+   Translucent surfaces + backdrop blur over an ambient colour backdrop.
+   Same palette and layout as refined.css; remove this file to go flat.
+   Performance: backdrop blur only on large/fixed surfaces. Repeated list
+   items (findings, matrix rows, table rows) are translucent without blur.
+   ===================================================================== */
+
+/* ---------- Tokens ---------- */
+:root, [data-theme="dark"] {
+  --bg-base: #070d1a;
+  --bg-surface: rgba(20, 31, 54, 0.52);
+  --bg-surface-2: rgba(28, 41, 70, 0.42);
+  --bg-surface-hover: rgba(148, 178, 230, 0.08);
+  --bg-input: rgba(6, 12, 26, 0.5);
+  --border-color: rgba(148, 178, 230, 0.13);
+  --border-strong: rgba(148, 178, 230, 0.22);
+  --header-glass: rgba(9, 15, 30, 0.55);
+
+  --glass-blur: blur(18px) saturate(160%);
+  --glass-blur-strong: blur(28px) saturate(170%);
+  --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.012) 42%, rgba(255, 255, 255, 0) 100%);
+  --glass-edge: rgba(170, 200, 255, 0.16);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --glass-shadow: 0 1px 1px rgba(0, 0, 0, 0.25), 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+  --glass-glow: 0 0 0 1px rgba(110, 168, 254, 0.45), 0 12px 36px -10px rgba(37, 99, 235, 0.45);
+  --card-shadow: var(--glass-highlight), var(--glass-shadow);
+  --option-bg: #0f1a2e;
+
+  --ambient:
+    radial-gradient(1100px 760px at 8% -12%, rgba(37, 99, 235, 0.40), transparent 60%),
+    radial-gradient(900px 680px at 102% 6%, rgba(14, 165, 233, 0.24), transparent 58%),
+    radial-gradient(1000px 820px at 55% 118%, rgba(99, 102, 241, 0.28), transparent 62%),
+    radial-gradient(600px 480px at 85% 70%, rgba(20, 184, 166, 0.12), transparent 60%);
+}
+
+[data-theme="light"] {
+  --bg-base: #eaf0f8;
+  --bg-surface: rgba(255, 255, 255, 0.6);
+  --bg-surface-2: rgba(255, 255, 255, 0.48);
+  --bg-surface-hover: rgba(15, 91, 181, 0.06);
+  --bg-input: rgba(255, 255, 255, 0.72);
+  --border-color: rgba(15, 27, 45, 0.09);
+  --border-strong: rgba(15, 27, 45, 0.16);
+  --header-glass: rgba(255, 255, 255, 0.58);
+
+  --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.25) 45%, rgba(255, 255, 255, 0.1) 100%);
+  --glass-edge: rgba(255, 255, 255, 0.85);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --glass-shadow: 0 1px 2px rgba(15, 27, 45, 0.05), 0 12px 32px -14px rgba(15, 40, 80, 0.22);
+  --glass-glow: 0 0 0 1px rgba(15, 91, 181, 0.35), 0 12px 32px -12px rgba(15, 91, 181, 0.3);
+  --option-bg: #ffffff;
+
+  --ambient:
+    radial-gradient(1100px 760px at 6% -12%, rgba(59, 130, 246, 0.22), transparent 60%),
+    radial-gradient(900px 680px at 104% 4%, rgba(14, 165, 233, 0.16), transparent 58%),
+    radial-gradient(1000px 820px at 50% 120%, rgba(129, 140, 248, 0.18), transparent 62%),
+    radial-gradient(600px 480px at 85% 70%, rgba(45, 212, 191, 0.10), transparent 60%);
+}
+
+/* ---------- Ambient backdrop ---------- */
+html { background: var(--bg-base); }
+body { background: transparent !important; }
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--ambient), var(--bg-base);
+}
+body::after { /* fine grain keeps large blurred areas from banding */
+  content: '';
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[data-theme] #app-root,
+[data-theme] .view-section,
+[data-theme] .workspace-container,
+[data-theme] .workspace-main,
+[data-theme] .workspace-content { background: transparent !important; }
+
+/* ---------- Glass surfaces (blurred) ---------- */
+[data-theme] .premium-card,
+[data-theme] .server-details,
+[data-theme] .findings-filters,
+[data-theme] .upload-zone,
+[data-theme] .matrix-container,
+[data-theme] .fs-modal-card {
+  background: var(--glass-sheen), var(--bg-surface) !important;
+  border: 1px solid var(--glass-edge) !important;
+  box-shadow: var(--glass-highlight), var(--glass-shadow) !important;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+[data-theme] .upload-zone { border: 1.5px dashed var(--border-strong) !important; }
+[data-theme] .upload-zone:hover, [data-theme] .upload-zone.dragover { border-color: var(--accent-text) !important; background: var(--glass-sheen), var(--brand-blue-transparent) !important; }
+[data-theme] .matrix-container .matrix-container { -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none !important; }
+
+/* Interactive cards lift with a soft glow */
+[data-theme] .premium-card.interactive:hover {
+  transform: translateY(-3px);
+  border-color: transparent !important;
+  box-shadow: var(--glass-highlight), var(--glass-glow) !important;
+}
+.premium-card::before { background: linear-gradient(90deg, transparent, var(--accent-text), transparent); }
+
+/* Repeated items: translucent, no blur (keeps scrolling smooth) */
+[data-theme] #tab-matrix details.premium-card,
+[data-theme] #tab-findings details.finding-card,
+[data-theme] #tab-findings .finding-filter-card,
+[data-theme] .db-engine-option,
+[data-theme] .export-card {
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+[data-theme] #tab-matrix details.premium-card { box-shadow: var(--glass-highlight) !important; }
+[data-theme] #tab-findings details.finding-card,
+[data-theme] #tab-findings .finding-filter-card {
+  background: var(--glass-sheen), var(--bg-surface) !important;
+  border-top-color: var(--glass-edge);
+  border-right-color: var(--glass-edge);
+  border-bottom-color: var(--glass-edge);
+  box-shadow: var(--glass-highlight), 0 6px 20px -12px rgba(0, 0, 0, 0.45);
+}
+[data-theme] #tab-findings details.finding-card:not([data-status]) { border-left-color: var(--glass-edge); }
+[data-theme] #tab-findings .finding-filter-card { border-left-color: var(--glass-edge); }
+[data-theme] #tab-findings .finding-filter-card:hover,
+[data-theme] #tab-findings .finding-filter-card.active { box-shadow: var(--glass-highlight), var(--glass-glow); border-color: transparent; }
+[data-theme] #tab-findings .finding-compare-cell { background: var(--bg-input); border-color: var(--border-color); }
+[data-theme] .db-engine-option { background: var(--bg-surface-2) !important; border-color: var(--glass-edge); box-shadow: var(--glass-highlight); }
+[data-theme] .db-engine-option:hover, [data-theme] .db-engine-option.selected { background: var(--brand-blue-transparent) !important; box-shadow: var(--glass-highlight), var(--glass-glow); border-color: transparent; }
+
+/* ---------- Chrome: header, sidebar, workspace bar ---------- */
+[data-theme] .app-header {
+  background: var(--header-glass) !important;
+  -webkit-backdrop-filter: var(--glass-blur-strong);
+  backdrop-filter: var(--glass-blur-strong);
+  border-bottom: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-highlight), 0 8px 24px -18px rgba(0, 0, 0, 0.6);
+}
+[data-theme] .sidebar {
+  background: var(--glass-sheen), var(--bg-surface) !important;
+  border-right: 1px solid var(--glass-edge) !important;
+  -webkit-backdrop-filter: var(--glass-blur-strong);
+  backdrop-filter: var(--glass-blur-strong);
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.03);
+}
+[data-theme] .workspace-header {
+  background: var(--header-glass) !important;
+  border-bottom: 1px solid var(--glass-edge) !important;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  position: relative; z-index: 2;
+}
+[data-theme] .meta-pill { background: var(--bg-surface-2) !important; border: 1px solid var(--glass-edge); box-shadow: var(--glass-highlight); }
+[data-theme] .nav-item.active {
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0.22), rgba(59, 130, 246, 0.06)) !important;
+  box-shadow: inset 3px 0 0 var(--accent-text), var(--glass-highlight);
+}
+[data-theme="light"] .nav-item.active { background: linear-gradient(90deg, rgba(15, 91, 181, 0.14), rgba(15, 91, 181, 0.03)) !important; }
+
+/* ---------- Controls ---------- */
+[data-theme] .btn-primary {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 60%), var(--brand-blue);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 6px 18px -8px rgba(37, 99, 235, 0.7);
+}
+[data-theme] .btn-primary:hover { background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 60%), var(--brand-blue-hover); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 8px 24px -8px rgba(37, 99, 235, 0.8); }
+[data-theme] .btn-outline {
+  background: var(--glass-sheen), var(--bg-surface-2);
+  border-color: var(--glass-edge);
+  box-shadow: var(--glass-highlight);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+[data-theme] .btn-outline:hover { background: var(--glass-sheen), var(--brand-blue-transparent); border-color: var(--accent-text); }
+[data-theme] .view-section > .btn-outline:first-child { background: var(--bg-surface-2); }
+
+[data-theme] .form-input {
+  background-color: var(--bg-input) !important;
+  border-color: var(--border-strong) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+[data-theme] .form-input:focus { border-color: var(--accent-text) !important; box-shadow: var(--focus-ring); }
+[data-theme] select.form-input option { background: var(--option-bg); color: var(--text-main); }
+
+[data-theme] .badge, [data-theme] .export-tag { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+[data-theme] .card-icon-wrapper,
+[data-theme] #view-target-select .grid > .premium-card > .flex:first-child svg {
+  background: linear-gradient(145deg, rgba(110, 168, 254, 0.26), rgba(110, 168, 254, 0.07)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 6px 16px -8px rgba(37, 99, 235, 0.55);
+  border: 1px solid rgba(110, 168, 254, 0.2);
+}
+
+/* ---------- Tables ---------- */
+[data-theme] th { background: var(--bg-surface-2) !important; color: var(--text-subtle); border-bottom-color: var(--border-color); }
+[data-theme] td { border-bottom-color: var(--border-color) !important; }
+[data-theme] tr:hover td { background: var(--bg-surface-hover); }
+
+/* ---------- Feedback ---------- */
+[data-theme] .toast-banner {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0)), var(--status-warn-bg);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-highlight);
+}
+[data-theme] .kpi-value { text-shadow: 0 0 22px currentColor; }
+[data-theme="light"] .kpi-value { text-shadow: none; }
+[data-theme] #tab-dashboard .dashboard-progress { background: var(--bg-input); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25); }
+[data-theme] #tab-dashboard .dashboard-progress > div { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+[data-theme] .code-block, [data-theme] .itcl-script-command { background: var(--bg-input) !important; border-color: var(--border-color) !important; }
+
+/* ---------- Modal ---------- */
+[data-theme] .fs-modal { background: rgba(3, 7, 18, 0.45); -webkit-backdrop-filter: blur(10px) saturate(120%); backdrop-filter: blur(10px) saturate(120%); }
+[data-theme="light"] .fs-modal { background: rgba(30, 50, 80, 0.18); }
+[data-theme] .fs-modal-card { -webkit-backdrop-filter: var(--glass-blur-strong); backdrop-filter: var(--glass-blur-strong); }
+
+/* ---------- Light-theme specifics ---------- */
+[data-theme="light"] .pkf-brand-block { box-shadow: 0 1px 2px rgba(15, 27, 45, 0.08); }
+[data-theme="light"] .btn-outline { border-color: var(--border-strong); }
+[data-theme="light"] .btn-outline:hover { border-color: var(--accent-text); }
+[data-theme="light"] .form-input { box-shadow: inset 0 1px 2px rgba(15, 27, 45, 0.05); }
+
+/* Graceful fallback where backdrop-filter is unsupported: make surfaces more opaque */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root, [data-theme="dark"] { --bg-surface: rgba(20, 31, 54, 0.92); --header-glass: rgba(9, 15, 30, 0.95); }
+  [data-theme="light"] { --bg-surface: rgba(255, 255, 255, 0.94); --header-glass: rgba(255, 255, 255, 0.95); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root, [data-theme="dark"] { --bg-surface: rgba(20, 31, 54, 0.95); }
+  [data-theme="light"] { --bg-surface: rgba(255, 255, 255, 0.96); }
+}

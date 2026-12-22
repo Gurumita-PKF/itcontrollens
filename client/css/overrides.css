@@ -1,0 +1,5 @@
+/* Responsive integration controls; original environment styling remains untouched. */
+@media (max-width: 760px) {
+  #view-collector-hub > .grid { grid-template-columns: 1fr; }
+  #view-requirements-assistant { padding: 1.25rem 1rem !important; }
+}

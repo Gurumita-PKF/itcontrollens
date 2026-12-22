@@ -1,0 +1,9 @@
+# Patterns are anchored to the project root ("/") so they never match files inside client/.
+/node_modules
+/data
+/legacy
+/test
+/scripts
+/index.html
+*.tmp
+.env*
