@@ -42,37 +42,6 @@ npx vercel deploy --prod
 
 Limits: Vercel functions accept up to 4.5 MB per request. The browser gzips large saves (evidence text compresses about 5–10×), which is enough for typical assessments. For very large evidence sets, remove unneeded blocks before saving.
 
-### Microsoft sign-in (Entra ID)
-
-How it works: `/auth/login` sends the user to Microsoft (authorization code + PKCE). `/auth/callback` exchanges the code on the server and verifies the ID token (signature, audience, issuer, nonce, expiry). It then allows the user **only if** their tenant is one of the two PKF tenants **and** their account ends in `@pkfindia.in` or `@pkf.co.in`. Finally it sets an 8-hour, signed, HTTP-only session cookie. No Microsoft token reaches the browser. Saved assessments record who created and last updated them.
-
-| Domain | Tenant ID | Organisation |
-|---|---|---|
-| pkfindia.in | `accf4f9d-3eb8-4ecb-9225-309f325fff53` | PKF Sridhar & Santhanam LLP |
-| pkf.co.in | `f8eb5472-d9d2-4219-b873-00ddd6f97fa6` | PKF Consulting Services LLP |
-
-The domains are in two different tenants, so the app registration must be **multi-tenant**. The app itself only accepts the two tenants above (`ENTRA_ALLOWED_TENANTS` and `ALLOWED_EMAIL_DOMAINS` override the defaults).
-
-One-time setup (by a Microsoft 365 admin):
-
-1. In the **pkfindia.in** tenant, go to https://entra.microsoft.com, then **App registrations → New registration**:
-   - Name: `IT ControlLens`
-   - Supported account types: **Accounts in any organizational directory (Multitenant)**
-   - Redirect URI: **Web**, `https://it-controllens.vercel.app/auth/callback` (add `http://localhost:3000/auth/callback` too for local testing)
-2. **Certificates & secrets → New client secret** (24 months). Copy the secret **Value**.
-3. **API permissions:** Microsoft Graph delegated `openid`, `profile`, `email`. Then click **Grant admin consent**.
-4. A **pkf.co.in** admin approves the app once by opening
-   `https://login.microsoftonline.com/f8eb5472-d9d2-4219-b873-00ddd6f97fa6/adminconsent?client_id=<CLIENT_ID>`
-5. Add the settings to Vercel, then redeploy:
-   ```bash
-   npx vercel env add ENTRA_CLIENT_ID production
-   npx vercel env add ENTRA_CLIENT_SECRET production --sensitive
-   npx vercel deploy --prod
-   ```
-Optional: in **Enterprise applications → IT ControlLens → Properties**, set *Assignment required = Yes* to allow only assigned users or groups.
-
-When the client secret expires or is rotated, update `ENTRA_CLIENT_SECRET` and redeploy. Everyone is then signed out once.
-
 ## Users and access
 
 Access belongs to a PKF email ID, whichever way the person signs in. Administrators manage it at **/users** (user menu → **Users & Access**).
@@ -87,15 +56,6 @@ Access belongs to a PKF email ID, whichever way the person signs in. Administrat
 **Contributor rules** on the same page set, for all contributors, how long they may edit their own records (default 24 hours), and whether they may delete their own records (off by default). A contributor can also be given their own rules, which replace the common ones for that person.
 
 Settings (all optional except where noted):
-
-| Setting | Meaning |
-|---------|---------|
-| `ADMIN_PASSWORD` | Turns username/password sign-in on; password of the built-in `admin` account (`ADMIN_USERNAME` renames it) |
-| `COMMON_PASSWORD` | One password for everyone on the Users & Access page. Without it only the built-in account can sign in |
-| `INITIAL_ADMINS` | Comma-separated emails that are always administrators. Set this, or make someone an admin on the page, **before** turning on Microsoft sign-in: the built-in account stops working then |
-
-Microsoft sign-in switches both passwords off; everyone keeps the access already set for their email ID.
-The rules are in `server/access.js`; every API route in `server/app.js` names the access it needs (`guard.*`), and `test/access.test.js` checks each route for each kind of person.
 
 ## Layout
 
